@@ -32,4 +32,4 @@ p.drawImage(x, y, scaled)
 p.end()
 
 canvas.save("wifi_icon.ico", "ICO")
-print(f"Иконка wifi_icon.ico успешно создана из {src_path}")
+print(f"Icon wifi_icon.ico created from {src_path}")
