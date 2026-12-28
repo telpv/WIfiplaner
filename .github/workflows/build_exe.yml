@@ -21,21 +21,11 @@ jobs:
           pip install "PySide6==6.7.3" openpyxl reportlab opencv-python-headless numpy pyinstaller
 
       - name: Generate App Icon
-        run: |
-          python make_icon.py
+        run: python make_icon.py
 
       - name: Build single-file EXE
-        run: |
-          pyinstaller --noconfirm --onefile --windowed ^
-            --name "WiFi_Planner" ^
-            --icon "wifi_icon.ico" ^
-            --add-data "wifi_icon.ico;." ^
-            --hidden-import "wifi_tools" ^
-            --hidden-import "gost_pdf" ^
-            --hidden-import "openpyxl" ^
-            --hidden-import "reportlab" ^
-            --hidden-import "cv2" ^
-            wifi_planner_v3.py
+        shell: cmd
+        run: pyinstaller --noconfirm --onefile --windowed --name "WiFi_Planner" --icon "wifi_icon.ico" --add-data "wifi_icon.ico;." --hidden-import "wifi_tools" --hidden-import "gost_pdf" --hidden-import "openpyxl" --hidden-import "reportlab" --hidden-import "cv2" wifi_planner_v3.py
 
       - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
