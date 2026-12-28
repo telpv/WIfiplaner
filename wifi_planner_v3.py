@@ -4,7 +4,7 @@ import math
 import sqlite3
 import sys
 from pathlib import Path
-
+import cv2
 import numpy as np
 import os
 import site
