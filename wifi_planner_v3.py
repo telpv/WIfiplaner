@@ -616,6 +616,13 @@ class WiFiPlannerApp(QMainWindow):
         super().__init__()
         self.setWindowTitle("Wi-Fi Проектировщик v7 (Десктоп + Heatmap & CV)")
         self.resize(1420, 900)
+
+        icon_path = Path(getattr(sys, "_MEIPASS", APP_DIR)) / "wifi_icon.ico"
+        if icon_path.exists():
+            from PySide6.QtGui import QIcon
+
+            self.setWindowIcon(QIcon(str(icon_path)))
+
         self.ensure_db()
         self.ap_catalog = self.load_hardware()
         self.init_ui()
